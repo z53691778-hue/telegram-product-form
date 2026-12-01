@@ -2,238 +2,146 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>لوحة إدارة منتجات الفيديو</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إضافة منتجات الفيديو</title>
+  <script src="https://telegram.org"></script>
   <style>
-    :root {
-      --bg-color: #f1f5f9;
-      --card-bg: #ffffff;
-      --primary: #4f46e5;
-      --secondary: #eef2ff;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --danger: #ef4444;
-      --danger-bg: #fef2f2;
-      --success: #10b981;
-      --radius: 16px;
-    }
-    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; margin: 0; padding: 0; }
-    body { background-color: var(--bg-color); color: var(--text-main); padding: 20px 16px 100px; }
-    .container { max-width: 680px; margin: 0 auto; }
-    .header { text-align: center; margin-bottom: 24px; }
-    .header h1 { font-size: 22px; font-weight: 700; color: var(--text-main); }
-    .header p { font-size: 14px; color: var(--text-muted); margin-top: 6px; }
-    .card {
-      background: var(--card-bg); border-radius: var(--radius); padding: 20px;
-      margin-bottom: 18px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04); border: 1px solid var(--border);
-    }
-    .card-header {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
-    }
-    .badge {
-      background: var(--secondary); color: var(--primary); padding: 5px 14px;
-      border-radius: 20px; font-size: 13px; font-weight: 700;
-    }
-    .form-group { margin-bottom: 14px; }
-    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-main); }
-    input {
-      width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 10px;
-      font-size: 14px; color: var(--text-main); background: #f8fafc; transition: all 0.2s;
-    }
-    input:focus { outline: none; border-color: var(--primary); background: #fff; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 480px) { .grid-2 { grid-template-columns: 1fr; } }
-    .custom-field-row {
-      display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 8px; align-items: center;
-      margin-top: 10px; background: #f8fafc; padding: 10px; border-radius: 10px; border: 1px dashed #cbd5e1;
-    }
-    .btn-icon-del {
-      background: var(--danger-bg); color: var(--danger); border: none; width: 36px; height: 36px;
-      border-radius: 8px; font-weight: bold; cursor: pointer;
-    }
-    .btn-add-field {
-      background: transparent; color: var(--primary); border: 1.5px dashed var(--primary);
-      padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 10px;
-    }
-    .btn-add-product {
-      background: var(--secondary); color: var(--primary); border: 1.5px solid #c7d2fe;
-      padding: 14px; border-radius: var(--radius); font-size: 15px; font-weight: 700; width: 100%; cursor: pointer; margin-bottom: 20px;
-    }
-    .footer-bar {
-      position: fixed; bottom: 0; left: 0; right: 0; background: var(--card-bg); padding: 14px 16px;
-      border-top: 1px solid var(--border); display: flex; justify-content: center;
-    }
-    .btn-submit {
-      background: var(--primary); color: #fff; border: none; padding: 14px; border-radius: var(--radius);
-      font-size: 16px; font-weight: 700; width: 100%; max-width: 680px; cursor: pointer;
-    }
-    #successScreen { display: none; text-align: center; padding: 60px 20px; }
-    .check-circle {
-      width: 72px; height: 72px; background: #d1fae5; color: var(--success); border-radius: 50%;
-      display: flex; align-items: center; justify-content: center; font-size: 36px; margin: 0 auto 16px;
-    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { background-color: var(--tg-theme-bg-color, #f4f4f9); color: var(--tg-theme-text-color, #222); padding: 16px; margin: 0; }
+    .container { max-width: 500px; margin: 0 auto; }
+    h2 { text-align: center; margin-bottom: 20px; font-size: 20px; }
+    .card { background: var(--tg-theme-secondary-bg-color, #fff); padding: 16px; border-radius: 12px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    label { display: block; font-weight: bold; margin-bottom: 6px; font-size: 14px; }
+    input, textarea { width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 8px; margin-bottom: 12px; font-size: 14px; background: var(--tg-theme-bg-color, #fff); color: var(--tg-theme-text-color, #000); }
+    textarea { resize: vertical; min-height: 70px; }
+    .btn { width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 8px; }
+    .btn-add { background-color: #e2e8f0; color: #1e293b; margin-bottom: 12px; }
+    .btn-submit { background-color: var(--tg-theme-button-color, #2481cc); color: var(--tg-theme-button-text-color, #fff); }
+    .product-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 6px; }
+    .remove-btn { background: #ef4444; color: #fff; border: none; border-radius: 6px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
   </style>
 </head>
 <body>
   <div class="container">
-    <div id="mainForm">
-      <div class="header">
-        <h1>🚀 لوحة إضافة منتجات الفيديو</h1>
-        <p>أدخل رابط الفيديو والمنتجات ليقوم المساعد الذكي بالرد التلقائي</p>
-      </div>
-      <div class="card">
-        <div class="form-group" style="margin-bottom:0;">
-          <label>🔗 رابط الفيديو أو المنشور على فيسبوك *</label>
-          <input type="url" id="videoUrl" placeholder="https://facebook.com..." required>
-        </div>
-      </div>
-      <div id="productsContainer"></div>
-      <button type="button" class="btn-add-product" onclick="addProduct()">➕ إضافة منتج آخر في نفس الفيديو</button>
-      <div class="footer-bar">
-        <button type="button" class="btn-submit" id="submitBtn" onclick="submitData()">حفظ البيانات وتفعيل الأجنت ✅</button>
-      </div>
+    <h2>📦 إضافة منتجات المنشور / الفيديو</h2>
+    
+    <div class="card">
+      <label>🔗 رابط المنشور أو الفيديو في فيسبوك:</label>
+      <input type="url" id="postUrl" placeholder="https://facebook.com..." required>
     </div>
-    <div id="successScreen">
-      <div class="check-circle">✓</div>
-      <h2>تم الحفظ بنجاح!</h2>
-      <p style="color: var(--text-muted); margin-top: 8px;">تم إرسال بيانات الفيديو والمنتجات إلى ذاكرة المساعد الذكي بنجاح.</p>
-    </div>
-  </div>
-  <script>
-    // ⚠️ ضع رابط Webhook (POST) الخاص بك هنا:
-    const WEBHOOK_POST_URL = 'https://boles777.app.n8n.cloud/webhook/8a65c8e5-131e-4e6a-86f5-816966fdd511';
 
-    const tg = window.Telegram?.WebApp;
-    if (tg) { tg.ready(); tg.expand(); }
+    <div id="productsContainer"></div>
+
+    <button type="button" class="btn btn-add" onclick="addProduct()">➕ إضافة منتج آخر لنفس المنشور</button>
+    <button type="button" class="btn btn-submit" id="submitBtn" onclick="submitForm()">💾 حفظ وإرسال لقاعدة البيانات</button>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    // ⚠️ ضع رابط Production URL الخاص بعقدة Webhook1 (POST) هنا:
+    const WEBHOOK_URL = "https://boles777.app.n8n.cloud/webhook/04c1202a-07ae-41eb-b0ee-6532b3351f9c";
 
     let productCount = 0;
 
-    function triggerHaptic() {
-      if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
-    }
-
-    function addCustomField(btn, defaultKey = '') {
-      triggerHaptic();
-      const customContainer = btn.previousElementSibling;
-      const row = document.createElement('div');
-      row.className = 'custom-field-row';
-      row.innerHTML = `
-        <input type="text" class="cf-key" placeholder="اسم الخانة (مثل: الألوان)" value="${defaultKey}">
-        <input type="text" class="cf-val" placeholder="التفاصيل أو القيمة">
-        <button type="button" class="btn-icon-del" onclick="this.parentElement.remove(); triggerHaptic();">✕</button>
-      `;
-      customContainer.appendChild(row);
-    }
-
     function addProduct() {
-      triggerHaptic();
       productCount++;
       const container = document.getElementById('productsContainer');
+      const div = document.createElement('div');
+      div.className = 'card product-item';
+      div.id = `product-${productCount}`;
+      div.innerHTML = `
+        <div class="product-header">
+          <strong>🛍️ منتج رقم #${productCount}</strong>
+          ${productCount > 1 ? `<button type="button" class="remove-btn" onclick="removeProduct(${productCount})">حذف</button>` : ''}
+        </div>
+        <label>اسم المنتج:</label>
+        <input type="text" class="p-name" placeholder="مثال: ساعة ذكية الترا" required>
+        
+        <label>السعر:</label>
+        <input type="text" class="p-price" placeholder="مثال: 1000 جنيه" required>
+        
+        <label>تفاصيل ومميزات المنتج:</label>
+        <textarea class="p-details" placeholder="اكتب المواصفات باختصار..."></textarea>
+        
+        <label>رابط الشراء أو الصورة (اختياري):</label>
+        <input type="url" class="p-link" placeholder="https://...">
 
-      let inheritedKeys = [];
-      if (productCount > 1) {
-        const firstCard = container.querySelector('.product-card');
-        if (firstCard) {
-          firstCard.querySelectorAll('.cf-key').forEach(input => {
-            if (input.value.trim() !== '') inheritedKeys.push(input.value.trim());
-          });
-        }
+        <label>📋 البيانات المطلوبة من العميل عند الشراء:</label>
+        <input type="text" class="p-required" placeholder="مثال: الاسم بالكامل، رقم الواتساب، العنوان بالتفصيل">
+      `;
+      container.appendChild(div);
+    }
+
+    function removeProduct(id) {
+      const el = document.getElementById(`product-${id}`);
+      if (el) el.remove();
+    }
+
+    async function submitForm() {
+      const postUrl = document.getElementById('postUrl').value.trim();
+      if (!postUrl) {
+        alert("يرجى إدخال رابط المنشور أولاً!");
+        return;
       }
 
-      const card = document.createElement('div');
-      card.className = 'card product-card';
-      card.innerHTML = `
-        <div class="card-header">
-          <span class="badge">المنتج رقم ${productCount}</span>
-          ${productCount > 1 ? `<button type="button" class="btn-icon-del" onclick="removeProduct(this)">✕</button>` : ''}
-        </div>
-        <div class="form-group">
-          <label>اسم المنتج *</label>
-          <input type="text" class="p-name" placeholder="مثال: ساعة ذكية الترا" required>
-        </div>
-        <div class="grid-2">
-          <div class="form-group">
-            <label>السعر أو العرض *</label>
-            <input type="text" class="p-price" placeholder="مثال: 750 جنيه" required>
-          </div>
-          <div class="form-group">
-            <label>رابط المنتج (اختياري)</label>
-            <input type="url" class="p-link" placeholder="https://...">
-          </div>
-        </div>
-        <div class="custom-fields-container"></div>
-        <button type="button" class="btn-add-field" onclick="addCustomField(this)">
-          + أضف خانة (لون، مقاس، ضمان...)
-        </button>
-      `;
-      container.appendChild(card);
-
-      const addFieldBtn = card.querySelector('.btn-add-field');
-      inheritedKeys.forEach(key => addCustomField(addFieldBtn, key));
-    }
-
-    function removeProduct(btn) {
-      triggerHaptic();
-      btn.closest('.product-card').remove();
-      document.querySelectorAll('.product-card').forEach((card, index) => {
-        card.querySelector('.badge').textContent = `المنتج رقم ${index + 1}`;
-      });
-      productCount = document.querySelectorAll('.product-card').length;
-    }
-
-    async function submitData() {
-      const videoUrl = document.getElementById('videoUrl').value.trim();
-      if (!videoUrl) { alert('يرجى إدخال رابط الفيديو أولاً'); return; }
-
+      const items = document.querySelectorAll('.product-item');
       const products = [];
-      let isValid = true;
 
-      document.querySelectorAll('.product-card').forEach((card, idx) => {
-        const name = card.querySelector('.p-name').value.trim();
-        const price = card.querySelector('.p-price').value.trim();
-        const link = card.querySelector('.p-link').value.trim();
-        if (!name || !price) isValid = false;
+      items.forEach(item => {
+        const name = item.querySelector('.p-name').value.trim();
+        const price = item.querySelector('.p-price').value.trim();
+        const details = item.querySelector('.p-details').value.trim();
+        const link = item.querySelector('.p-link').value.trim();
+        const requiredData = item.querySelector('.p-required').value.trim();
 
-        const extraDetails = {};
-        card.querySelectorAll('.custom-field-row').forEach(row => {
-          const k = row.querySelector('.cf-key').value.trim();
-          const v = row.querySelector('.cf-val').value.trim();
-          if (k && v) extraDetails[k] = v;
-        });
-
-        products.push({
-          product_number: idx + 1, name, price,
-          link: link || 'لا يوجد رابط', extra_details: extraDetails
-        });
+        if (name) {
+          products.push({
+            name: name,
+            price: price,
+            details: details,
+            link: link,
+            required_data: requiredData
+          });
+        }
       });
 
-      if (!isValid) { alert('يرجى ملء اسم المنتج والسعر لجميع المنتجات'); return; }
+      if (products.length === 0) {
+        alert("يرجى إدخال اسم منتج واحد على الأقل!");
+        return;
+      }
 
       const btn = document.getElementById('submitBtn');
       btn.disabled = true;
-      btn.textContent = 'جاري الحفظ... ⏳';
+      btn.innerText = "⏳ جاري الحفظ...";
 
       try {
-        await fetch(WEBHOOK_POST_URL, {
+        const response = await fetch(WEBHOOK_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ video_url: videoUrl, products })
+          body: JSON.stringify({
+            post_url: postUrl,
+            products: products,
+            chat_id: tg.initDataUnsafe?.user?.id || ""
+          })
         });
-        if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-        document.getElementById('mainForm').style.display = 'none';
-        document.getElementById('successScreen').style.display = 'block';
-        setTimeout(() => { if (tg) tg.close(); }, 2000);
+
+        if (response.ok) {
+          alert("✅ تم حفظ المنتجات بنجاح في قاعدة البيانات!");
+          tg.close();
+        } else {
+          alert("❌ حدث خطأ أثناء الإرسال، تأكد من تفعيل Publish في n8n.");
+        }
       } catch (err) {
-        alert('حدث خطأ أثناء الإرسال، تأكد من تفعيل المسار في n8n');
+        alert("❌ تعذر الاتصال بالسيرفر، تأكد من صحة رابط Webhook.");
+      } finally {
         btn.disabled = false;
-        btn.textContent = 'حفظ البيانات وتفعيل الأجنت ✅';
+        btn.innerText = "💾 حفظ وإرسال لقاعدة البيانات";
       }
     }
 
+    // إضافة أول منتج تلقائياً عند فتح الصفحة
     addProduct();
   </script>
 </body>
